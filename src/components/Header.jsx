@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { useFavorites } from "../context/FavoritesContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
+import { assetUrl } from "../utils/productUtils.js";
 import Icon from "./Icon.jsx";
 
 const NAV_ITEMS = [
@@ -25,7 +26,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container nav">
         <Link className="nav-brand" to="/" onClick={closeMenu}>
-          <img src="/images/mark.svg" width="30" height="30" alt="" />
+          <img src={assetUrl("images/mark.svg")} width="30" height="30" alt="" />
           <span>Бипки</span>
         </Link>
 

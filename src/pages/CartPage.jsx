@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
-import { formatPrice } from "../utils/productUtils.js";
+import { assetUrl, formatPrice } from "../utils/productUtils.js";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
 import StateMessage from "../components/StateMessage.jsx";
 import Toast from "../components/Toast.jsx";
@@ -64,7 +64,7 @@ export default function CartPage() {
             {items.map((item) => (
               <div key={item.id} className="cart-row">
                 <Link className="cart-thumb" to={`/catalog/${item.id}`}>
-                  <img src={item.image} alt={item.name} />
+                  <img src={assetUrl(item.image)} alt={item.name} />
                 </Link>
 
                 <div className="cart-row-info">

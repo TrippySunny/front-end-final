@@ -1,5 +1,7 @@
 # КР №5. SPA интернет-магазина «Бипки» на React
 
+🌐 **Живая версия сайта:** https://trippysunny.github.io/front-end-final/
+
 ## Студент
 
 ФИО: Овакимов Александр Михайлович
@@ -135,6 +137,9 @@ front-end-final/
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── index.html
 ├── package.json
 ├── vite.config.js
@@ -240,10 +245,24 @@ e-mail, телефон, выбранная фигурка, комментари�
 
 ## Опубликованная версия
 
-Публикация не выполнена. Репозиторий: https://github.com/TrippySunny/front-end-final
+Сайт: **https://trippysunny.github.io/front-end-final/**
+Репозиторий: https://github.com/TrippySunny/front-end-final
 
-При необходимости проект можно опубликовать через GitHub Pages, Vercel или Netlify:
-команда сборки `npm run build`, каталог сборки `dist`.
+Проект публикуется автоматически на GitHub Pages через GitHub Actions
+(`.github/workflows/deploy.yml`) при каждом push в ветку `main`.
+
+Как включить публикацию:
+
+1. Запушить ветку `main` в GitHub.
+2. В репозитории открыть Settings → Pages.
+3. В разделе Build and deployment выбрать Source: **GitHub Actions**.
+4. Дождаться завершения workflow во вкладке Actions. Сайт будет доступен по ссылке выше.
+
+Ссылку на сайт также можно вписать в поле About → Website на главной странице репозитория.
+
+Сборка выполняется с `base = /front-end-final/` (см. `vite.config.js`), поэтому пути к
+ресурсам корректны при размещении в подпапке. Для клиентской маршрутизации при прямом
+открытии вложенных адресов workflow дополнительно копирует `index.html` в `404.html`.
 
 ## Технологии
 

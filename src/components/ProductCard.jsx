@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { useFavorites } from "../context/FavoritesContext.jsx";
-import { formatPrice } from "../utils/productUtils.js";
+import { assetUrl, formatPrice } from "../utils/productUtils.js";
 import { getCategoryTitle } from "../data/categories.js";
 import Icon from "./Icon.jsx";
 
@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
   return (
     <article className="product-card">
       <Link className="figure-frame" to={`/catalog/${product.id}`} aria-label={product.name}>
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <img src={assetUrl(product.image)} alt={product.name} loading="lazy" />
       </Link>
 
       <div className="product-card-body">

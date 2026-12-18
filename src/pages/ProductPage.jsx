@@ -4,7 +4,7 @@ import { useProduct } from "../hooks/useProduct.js";
 import { useProducts } from "../hooks/useProducts.js";
 import { useCart } from "../context/CartContext.jsx";
 import { useFavorites } from "../context/FavoritesContext.jsx";
-import { formatPrice, getRelatedProducts, getStockLabel } from "../utils/productUtils.js";
+import { assetUrl, formatPrice, getRelatedProducts, getStockLabel } from "../utils/productUtils.js";
 import { getCategoryTitle } from "../data/categories.js";
 import ProductList from "../components/ProductList.jsx";
 import SkeletonGrid from "../components/SkeletonGrid.jsx";
@@ -94,7 +94,7 @@ export default function ProductPage() {
 
       <div className="product-layout">
         <div className="product-gallery">
-          <img src={product.image} alt={product.name} />
+          <img src={assetUrl(product.image)} alt={product.name} />
         </div>
 
         <div className="product-info">

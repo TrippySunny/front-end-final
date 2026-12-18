@@ -7,6 +7,17 @@ export const SORT_OPTIONS = [
   { value: "rating-desc", label: "Рейтинг: выше" }
 ];
 
+export function assetUrl(path) {
+  if (!path) {
+    return "";
+  }
+  if (/^https?:\/\//.test(path)) {
+    return path;
+  }
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base}${path.replace(/^\/+/, "")}`;
+}
+
 export function formatPrice(value) {
   return `${new Intl.NumberFormat("ru-RU").format(value)} ₽`;
 }

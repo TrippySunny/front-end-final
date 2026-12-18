@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useProducts } from "../hooks/useProducts.js";
-import { getFeaturedProducts, formatPrice } from "../utils/productUtils.js";
+import { assetUrl, getFeaturedProducts, formatPrice } from "../utils/productUtils.js";
 import ProductList from "../components/ProductList.jsx";
 import SkeletonGrid from "../components/SkeletonGrid.jsx";
 import StateMessage from "../components/StateMessage.jsx";
@@ -83,7 +83,7 @@ export default function HomePage() {
         <div className="hero-stage">
           {activeSlide ? (
             <>
-              <img src={activeSlide.image} alt={activeSlide.name} />
+              <img src={assetUrl(activeSlide.image)} alt={activeSlide.name} />
               <div className="cluster" style={{ justifyContent: "space-between", marginTop: "1rem" }}>
                 <div>
                   <p style={{ fontWeight: 700, margin: 0 }}>{activeSlide.name}</p>

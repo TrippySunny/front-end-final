@@ -1,4 +1,4 @@
-const MOCK_ENDPOINT = "/products.json";
+const MOCK_ENDPOINT = `${import.meta.env.BASE_URL}products.json`;
 const API_BASE = import.meta.env.VITE_API_URL || "";
 
 const NETWORK_DELAY = 350;
